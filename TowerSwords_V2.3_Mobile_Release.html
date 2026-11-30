@@ -2296,7 +2296,37 @@ html body .app header.top .brand .brand-crest img{object-fit:contain!important;o
 
 
 
-</head>
+<style id="ts05-prepublish-integration-style">
+/* Pre-publish 05 only: preserve the original four .step controls and their event handlers. */
+.top .steps{grid-template-columns:repeat(5,minmax(0,1fr))!important}
+.top .steps>.ts05-nav-btn{
+position:relative;display:flex!important;align-items:center;justify-content:center;min-width:0;min-height:43px;
+width:100%;padding:9px 6px;border:1px solid #294452;border-radius:9px;
+background:linear-gradient(180deg,#0c1c27,#091620);color:#aabec9;
+font:760 11px/1.25 system-ui,sans-serif;cursor:pointer;text-align:center;white-space:normal;
+}
+.top .steps>.ts05-nav-btn:hover{background:#132b3a;border-color:#5a7a87;color:#f4dca9}
+body.ts05-review-active .top .steps>.ts05-nav-btn{background:#453a26;border-color:#c19c58;color:#f4dbab;box-shadow:inset 0 -2px 0 #d6b66e}
+body.ts05-review-active .top .steps>.step.active{background:#0c1c27!important;border-color:#294452!important;color:#9cb0bc!important;box-shadow:none!important}
+body.ts05-review-active .top .steps>.step.active:after{display:none!important}
+body.ts05-review-active .app>main>.screen{display:none!important}
+#ts05-review-section{display:none;max-width:100%;width:100%;min-width:0}
+body.ts05-review-active #ts05-review-section{display:block!important}
+#ts05-review-frame{display:block;width:100%;max-width:100%;min-width:0;min-height:700px;height:900px;border:0;background:#0a1019;overflow:hidden}
+@media(min-width:1000px){
+ .top .steps>.ts05-nav-btn{justify-content:flex-start!important;min-height:43px!important;padding:10px 12px!important}
+ .top .steps>.ts05-nav-btn:before{content:'▤';display:inline-flex;align-items:center;justify-content:center;margin-right:8px;font-size:16px;color:#d0b277}
+}
+@media(max-width:800px){
+ .top .steps{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:3px!important}
+ .top .steps>.ts05-nav-btn{min-width:0!important;min-height:43px!important;font-size:10px!important;padding:7px 2px!important;justify-content:center!important}
+ .top .steps>.ts05-nav-btn:before{display:none!important}
+ #ts05-review-frame{min-height:650px}
+}
+@media(max-width:370px){
+ .top .steps>.ts05-nav-btn{font-size:9px!important;padding:6px 1px!important}
+}
+</style></head>
 <body>
 <script>(function(){try{var RELEASE_ID="V1.0-TEST22-CLEAN-20260831";var MARKER="tower-sword-release-seed";if(localStorage.getItem(MARKER)!==RELEASE_ID){localStorage.removeItem("tower-sword-v1");localStorage.setItem(MARKER,RELEASE_ID)}}catch(e){}})();</script>
 <div class="app">
@@ -2320,6 +2350,7 @@ html body .app header.top .brand .brand-crest img{object-fit:contain!important;o
 </div>
 <nav class="steps">
 <button class="step active">01 角色設定</button><button class="step">02 系統效果</button><button class="step">03 裝備配置</button><button class="step">04 分析報告</button>
+<button class="ts05-nav-btn no-print" id="ts05-nav-btn" type="button" aria-label="05 資料查詢" aria-current="false">05 資料查詢</button>
 </nav>
 </header>
 <div aria-label="操作說明" aria-modal="true" class="release-help-modal no-print" role="dialog">
@@ -2639,6 +2670,7 @@ html body .app header.top .brand .brand-crest img{object-fit:contain!important;o
 </div>
 <div hidden="" id="reportMeta"></div>
 </section>
+<section id="ts05-review-section" class="ts05-review-section" aria-label="05 資料查詢" hidden><iframe id="ts05-review-frame" title="05 資料查詢" loading="lazy" scrolling="no"></iframe></section>
 </main>
 <div aria-live="polite" class="beta-live no-print" id="betaLive">
 <div class="beta-live-head"><div class="beta-live-label">即時傷害</div><div class="beta-live-mode" id="betaLiveMode">手動實裝</div></div>
@@ -9713,4 +9745,51 @@ function boot(){if(!mount())return;const header=document.querySelector('.app>hea
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot,{once:true});else boot();
 })();</script>
 
-</body></html>
+<script id="ts05-prepublish-integration-script">
+(function(){
+"use strict";
+function ensure(){
+ const nav=document.querySelector('.app>header.top nav.steps');
+ const main=document.querySelector('.app>main');
+ if(!nav||!main)return false;
+ if(!document.getElementById('ts05-nav-btn')){
+  const b=document.createElement('button');b.id='ts05-nav-btn';b.type='button';b.className='ts05-nav-btn no-print';b.textContent='05 資料查詢';b.setAttribute('aria-current','false');nav.appendChild(b);
+ }
+ return !!document.getElementById('ts05-review-section');
+}
+function leave(){
+ document.body.classList.remove('ts05-review-active');
+ const pane=document.getElementById('ts05-review-section');if(pane)pane.hidden=true;
+ const b=document.getElementById('ts05-nav-btn');if(b)b.setAttribute('aria-current','false');
+}
+function enter(){
+ if(!ensure())return;
+ const pane=document.getElementById('ts05-review-section');
+ pane.hidden=false;document.body.classList.add('ts05-review-active');
+ const b=document.getElementById('ts05-nav-btn');if(b)b.setAttribute('aria-current','page');
+ const frame=document.getElementById('ts05-review-frame');
+ if(frame&&!frame.getAttribute('src'))frame.setAttribute('src','TowerSwords_05_R88_Review.html');
+ window.scrollTo(0,0);
+}
+document.addEventListener('click',function(e){
+ if(e.target.closest('#ts05-nav-btn')){e.preventDefault();e.stopPropagation();enter();return;}
+ if(e.target.closest('.app>header.top nav.steps .step'))leave();
+},true);
+window.addEventListener('message',function(e){
+ const frame=document.getElementById('ts05-review-frame');
+ if(!frame||e.source!==frame.contentWindow)return;
+ const h=e.data&&e.data.tower05Height;
+ if(typeof h==='number'&&isFinite(h)&&h>=400&&h<=80000)frame.style.height=Math.ceil(h)+'px';
+});
+function boot(){
+ if(!ensure())return;
+ const header=document.querySelector('.app>header.top');
+ if(header&&typeof MutationObserver!=='undefined'){
+   let pending=false;
+   new MutationObserver(()=>{if(pending)return;pending=true;requestAnimationFrame(()=>{pending=false;ensure()})}).observe(header,{subtree:true,childList:true});
+ }
+ setTimeout(ensure,400);setTimeout(ensure,1500);
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot,{once:true});else boot();
+})();
+</script></body></html>
