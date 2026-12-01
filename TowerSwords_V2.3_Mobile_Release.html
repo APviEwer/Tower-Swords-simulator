@@ -9803,24 +9803,30 @@ function boot(){if(!mount())return;const header=document.querySelector('.app>hea
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot,{once:true});else boot();
 })();</script>
 
-<script id="v24-r89-05-html" type="application/json">""</script><script>window.__v24_chunks=[];</script>
-<script src="assets/v24_mobile_05_00.js"></script>
-<script src="assets/v24_mobile_05_01.js"></script>
-<script src="assets/v24_mobile_05_02.js"></script>
-<script src="assets/v24_mobile_05_03.js"></script>
-<script src="assets/v24_mobile_05_04.js"></script>
-<script src="assets/v24_mobile_05_05.js"></script>
-<script src="assets/v24_mobile_05_06.js"></script>
-<script src="assets/v24_mobile_05_07.js"></script>
-<script src="assets/v24_mobile_05_08.js"></script>
-<script src="assets/v24_mobile_05_09.js"></script>
-<script src="assets/v24_mobile_05_10.js"></script>
-<script src="assets/v24_mobile_05_11.js"></script>
-<script src="assets/v24_mobile_05_12.js"></script>
-<script src="assets/v24_mobile_05_13.js"></script>
-<script src="assets/v24_mobile_05_14.js"></script>
-<script src="assets/v24_mobile_05_15.js"></script>
-<script>(function(){document.getElementById("v24-r89-05-html").textContent=window.__v24_chunks.join("");delete window.__v24_chunks;})();</script>
+<script id="v24-r89-05-html" type="application/json">""</script>
+<script id="v24-r96-lazy-loader">
+(function(){'use strict';
+var files=["assets/v24_mobile_05_00.js","assets/v24_mobile_05_01.js","assets/v24_mobile_05_02.js","assets/v24_mobile_05_03.js","assets/v24_mobile_05_04.js","assets/v24_mobile_05_05.js","assets/v24_mobile_05_06.js","assets/v24_mobile_05_07.js","assets/v24_mobile_05_08.js","assets/v24_mobile_05_09.js","assets/v24_mobile_05_10.js","assets/v24_mobile_05_11.js","assets/v24_mobile_05_12.js","assets/v24_mobile_05_13.js","assets/v24_mobile_05_14.js","assets/v24_mobile_05_15.js"];
+var pending=null;
+window.__ts05Load=function(){
+ if(pending)return pending;
+ window.__v24_chunks=[];
+ pending=new Promise(function(resolve,reject){
+  var done=0,failed=false;
+  files.forEach(function(path){
+   var script=document.createElement('script');script.async=false;script.src=path;
+   script.onload=function(){if(failed)return;if(++done===files.length){
+    try{var el=document.getElementById('v24-r89-05-html');el.textContent=window.__v24_chunks.join('');delete window.__v24_chunks;resolve(JSON.parse(el.textContent));}
+    catch(err){failed=true;pending=null;reject(err)}
+   }};
+   script.onerror=function(){if(failed)return;failed=true;pending=null;reject(new Error('05 data file failed: '+path))};
+   document.head.appendChild(script);
+  });
+ });
+ return pending;
+};
+})();
+</script>
 <script id="ts05-prepublish-integration-script">
 (function(){
 'use strict';
@@ -9844,8 +9850,17 @@ function enter(){
  const b=document.getElementById('ts05-nav-btn');if(b)b.setAttribute('aria-current','page');
  const frame=document.getElementById('ts05-review-frame');
  if(frame&&!frame.srcdoc){
-  const source=document.getElementById('v24-r89-05-html');
-  if(source)frame.srcdoc=JSON.parse(source.textContent);
+  if(!frame.dataset.loading05){
+   frame.dataset.loading05='1';
+   window.__ts05Load().then(function(html){
+    if(frame.isConnected&&!frame.srcdoc)frame.srcdoc=html;
+   }).catch(function(err){
+    console.error('05 load failed',err);
+    frame.removeAttribute('data-loading05');
+    var section=document.getElementById('ts05-review-section');
+    if(section){var msg=section.querySelector('.ts05-error');if(!msg){msg=document.createElement('p');msg.className='ts05-error';section.appendChild(msg);}msg.textContent='05 資料載入失敗，請重新點選 05 重試。';}
+   });
+  }
  }
  window.scrollTo(0,0);
 }
