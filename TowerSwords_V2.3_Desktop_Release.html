@@ -8867,26 +8867,22 @@ var pending=null;
 window.__ts05Load=function(){
  if(pending)return pending;
  pending=(async function(){
-  var el=document.getElementById('v24-r89-05-html');
-  if(!el)throw new Error('05 payload container missing');
-  window.__v24_chunks=[];
-  /* Load in strict sequence: each chunk appends to a JSON string. Parallel scripts may corrupt its order. */
-  for(var i=0;i<files.length;i++){
-   await new Promise(function(resolve,reject){
-    var script=document.createElement('script');
-    script.src=files[i];
-    script.onload=function(){script.remove();resolve();};
-    script.onerror=function(){script.remove();reject(new Error('05 chunk unavailable: '+files[i]));};
-    document.head.appendChild(script);
-   });
-  }
-  if(window.__v24_chunks.length!==files.length)throw new Error('05 payload incomplete');
-  var json=window.__v24_chunks.join('');
-  delete window.__v24_chunks;
-  var html=JSON.parse(json);
+  /* Fetch the independent data chunks concurrently, but join by manifest order.
+     Avoid the script execution race and 16 sequential network round trips. */
+  var parts=await Promise.all(files.map(async function(path){
+   var response=await fetch(path,{cache:'force-cache'});
+   if(!response.ok)throw new Error('05 chunk unavailable: '+path+' ('+response.status+')');
+   var raw=await response.text();
+   var first=raw.indexOf('.push('), last=raw.lastIndexOf(');');
+   if(first<0||last<first)throw new Error('05 chunk malformed: '+path);
+   var part=JSON.parse(raw.slice(first+6,last));
+   if(typeof part!=='string')throw new Error('05 chunk invalid: '+path);
+   return part;
+  }));
+  var html=JSON.parse(parts.join(''));
   if(typeof html!=='string'||!html.includes('</html>'))throw new Error('05 payload invalid');
   return html;
- })().catch(function(error){pending=null;delete window.__v24_chunks;throw error;});
+ })().catch(function(error){pending=null;throw error;});
  return pending;
 };
 })();
