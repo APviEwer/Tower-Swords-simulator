@@ -9810,19 +9810,23 @@ var files=["assets/v24_mobile_05_00.js","assets/v24_mobile_05_01.js","assets/v24
 var pending=null;
 window.__ts05Load=function(){
  if(pending)return pending;
- window.__v24_chunks=[];
- pending=new Promise(function(resolve,reject){
-  var done=0,failed=false;
-  files.forEach(function(path){
-   var script=document.createElement('script');script.async=false;script.src=path;
-   script.onload=function(){if(failed)return;if(++done===files.length){
-    try{var el=document.getElementById('v24-r89-05-html');el.textContent=window.__v24_chunks.join('');delete window.__v24_chunks;resolve(JSON.parse(el.textContent));}
-    catch(err){failed=true;pending=null;reject(err)}
-   }};
-   script.onerror=function(){if(failed)return;failed=true;pending=null;reject(new Error('05 data file failed: '+path))};
-   document.head.appendChild(script);
-  });
- });
+ pending=(async function(){
+  /* Fetch the independent data chunks concurrently, but join by manifest order.
+     Avoid the script execution race and 16 sequential network round trips. */
+  var parts=await Promise.all(files.map(async function(path){
+   var response=await fetch(path,{cache:'force-cache'});
+   if(!response.ok)throw new Error('05 chunk unavailable: '+path+' ('+response.status+')');
+   var raw=await response.text();
+   var first=raw.indexOf('.push('), last=raw.lastIndexOf(');');
+   if(first<0||last<first)throw new Error('05 chunk malformed: '+path);
+   var part=JSON.parse(raw.slice(first+6,last));
+   if(typeof part!=='string')throw new Error('05 chunk invalid: '+path);
+   return part;
+  }));
+  var html=JSON.parse(parts.join(''));
+  if(typeof html!=='string'||!html.includes('</html>'))throw new Error('05 payload invalid');
+  return html;
+ })().catch(function(error){pending=null;throw error;});
  return pending;
 };
 })();
@@ -9850,12 +9854,14 @@ function enter(){
  const b=document.getElementById('ts05-nav-btn');if(b)b.setAttribute('aria-current','page');
  const frame=document.getElementById('ts05-review-frame');
  if(frame&&!frame.srcdoc){
+  var section=document.getElementById('ts05-review-section');
+  if(section&&!section.querySelector('.ts05-status')){var status=document.createElement('p');status.className='ts05-status';status.textContent='05 資料查詢載入中…';section.insertBefore(status,frame);}
   if(!frame.dataset.loading05){
    frame.dataset.loading05='1';
    window.__ts05Load().then(function(html){
-    if(frame.isConnected&&!frame.srcdoc)frame.srcdoc=html;
+    if(frame.isConnected&&!frame.srcdoc)frame.srcdoc=html;var status=document.querySelector('#ts05-review-section .ts05-status');if(status)status.remove();
    }).catch(function(err){
-    console.error('05 load failed',err);
+    console.error('05 load failed',err);var status=document.querySelector('#ts05-review-section .ts05-status');if(status)status.remove();
     frame.removeAttribute('data-loading05');
     var section=document.getElementById('ts05-review-section');
     if(section){var msg=section.querySelector('.ts05-error');if(!msg){msg=document.createElement('p');msg.className='ts05-error';section.appendChild(msg);}msg.textContent='05 資料載入失敗，請重新點選 05 重試。';}
@@ -9945,9 +9951,7 @@ function isOldTab(el){return el&&el.closest&&el.closest('.app>header.top nav.ste
 function show05(){
  var pane=document.getElementById('ts05-review-section'),btn=document.getElementById('ts05-nav-btn');if(!pane||!btn)return;
  pane.hidden=false;document.body.classList.add('ts05-review-active');btn.setAttribute('aria-current','page');
- var f=document.getElementById('ts05-review-frame');if(f&&!f.srcdoc){
-  var data=document.getElementById('v24-r89-05-html');if(data){try{f.srcdoc=JSON.parse(data.textContent)}catch(e){console.error('05 content failed to load',e)}}
- }
+ /* Content must only be assigned by the validated asynchronous loader. */
 }
 function hide05(){
  var pane=document.getElementById('ts05-review-section'),btn=document.getElementById('ts05-nav-btn');
