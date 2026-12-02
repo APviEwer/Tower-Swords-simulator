@@ -9112,6 +9112,7 @@ function setup(){
   ready=true;pane.classList.remove('ts05-r97-pending');frame.style.visibility='';
  });
  new MutationObserver(update).observe(document.body,{attributes:true,attributeFilter:['class']});
+ new MutationObserver(function(){if(pane.querySelector('.ts05-error')){status.textContent='資料讀取失敗，請重新點選 05 重試。';pane.classList.add('ts05-r97-pending');}}).observe(pane,{childList:true,subtree:true});
  document.addEventListener('pointerdown',function(e){if(e.target.closest&&e.target.closest('#ts05-nav-btn')){update();}},true);
  document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('#ts05-nav-btn'))update()},true);
  update();
