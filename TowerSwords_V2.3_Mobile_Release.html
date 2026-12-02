@@ -9946,7 +9946,7 @@ function show05(){
  var pane=document.getElementById('ts05-review-section'),btn=document.getElementById('ts05-nav-btn');if(!pane||!btn)return;
  pane.hidden=false;document.body.classList.add('ts05-review-active');btn.setAttribute('aria-current','page');
  var f=document.getElementById('ts05-review-frame');if(f&&!f.srcdoc){
-  var data=document.getElementById('v24-r89-05-html');if(data){try{f.srcdoc=JSON.parse(data.textContent)}catch(e){console.error('05 content failed to load',e)}}
+  /* R97: do not set srcdoc from the empty placeholder; the async loader owns iframe initialization. */
  }
 }
 function hide05(){
@@ -10069,4 +10069,33 @@ function boot(){sync();const b=document.getElementById('ts05-review-frame');if(b
  window.addEventListener('message',e=>{const f=document.getElementById('ts05-review-frame');if(f&&e.source===f.contentWindow&&e.data&&e.data.tower05LocaleReady)sync()});
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot,{once:true});else boot();
+})();</script><style id="v24-r97-load-feedback">
+#ts05-review-section{position:relative}
+#ts05-review-section .ts05-r97-loading{display:none;align-items:center;justify-content:center;min-height:210px;padding:24px;text-align:center;color:#d4b679;font:600 14px/1.65 system-ui,sans-serif;background:#07131c}
+body.ts05-review-active #ts05-review-section.ts05-r97-pending .ts05-r97-loading{display:flex}
+#ts05-review-section.ts05-r97-pending #ts05-review-frame{visibility:hidden!important;min-height:0!important;height:0!important}
+</style><script id="v24-r97-load-feedback">
+(function(){'use strict';
+function setup(){
+ var pane=document.getElementById('ts05-review-section'),frame=document.getElementById('ts05-review-frame');
+ if(!pane||!frame)return;
+ var status=document.createElement('div');status.className='ts05-r97-loading';
+ status.setAttribute('role','status');status.setAttribute('aria-live','polite');status.textContent='資料載入中…';
+ frame.parentNode.insertBefore(status,frame);
+ var ready=false;
+ function update(){
+  if(ready||!document.body.classList.contains('ts05-review-active')){pane.classList.remove('ts05-r97-pending');return;}
+  if(!frame.srcdoc){pane.classList.add('ts05-r97-pending');return;}
+  pane.classList.add('ts05-r97-pending');
+ }
+ frame.addEventListener('load',function(){
+  if(!frame.srcdoc)return;
+  ready=true;pane.classList.remove('ts05-r97-pending');frame.style.visibility='';
+ });
+ new MutationObserver(update).observe(document.body,{attributes:true,attributeFilter:['class']});
+ document.addEventListener('pointerdown',function(e){if(e.target.closest&&e.target.closest('#ts05-nav-btn')){update();}},true);
+ document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('#ts05-nav-btn'))update()},true);
+ update();
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',setup,{once:true});else setup();
 })();</script></body></html>
