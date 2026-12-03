@@ -9804,32 +9804,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 })();</script>
 
 <script id="v24-r89-05-html" type="application/json">""</script>
-<script id="v24-r96-lazy-loader">
-(function(){'use strict';
-var files=["assets/v24_mobile_05_00.js","assets/v24_mobile_05_01.js","assets/v24_mobile_05_02.js","assets/v24_mobile_05_03.js","assets/v24_mobile_05_04.js","assets/v24_mobile_05_05.js","assets/v24_mobile_05_06.js","assets/v24_mobile_05_07.js","assets/v24_mobile_05_08.js","assets/v24_mobile_05_09.js","assets/v24_mobile_05_10.js","assets/v24_mobile_05_11.js","assets/v24_mobile_05_12.js","assets/v24_mobile_05_13.js","assets/v24_mobile_05_14.js","assets/v24_mobile_05_15.js"];
-var pending=null;
-window.__ts05Load=function(){
- if(pending)return pending;
- pending=(async function(){
-  /* Fetch the independent data chunks concurrently, but join by manifest order.
-     Avoid the script execution race and 16 sequential network round trips. */
-  var parts=await Promise.all(files.map(async function(path){
-   var controller=new AbortController();var timer=setTimeout(function(){controller.abort()},20000);var response,raw;try{response=await fetch(path+'?v=20261202b',{cache:'default',signal:controller.signal});if(!response.ok)throw new Error('05 chunk unavailable: '+path+' ('+response.status+')');raw=await response.text();}finally{clearTimeout(timer)}
 
-   var first=raw.indexOf('.push('), last=raw.lastIndexOf(');');
-   if(first<0||last<first)throw new Error('05 chunk malformed: '+path);
-   var part=JSON.parse(raw.slice(first+6,last));
-   if(typeof part!=='string')throw new Error('05 chunk invalid: '+path);
-   return part;
-  }));
-  var html=JSON.parse(parts.join(''));
-  if(typeof html!=='string'||!html.includes('</html>'))throw new Error('05 payload invalid');
-  return html;
- })().catch(function(error){pending=null;throw error;});
- return pending;
-};
-})();
-</script>
 <script id="ts05-prepublish-integration-script">
 (function(){
 'use strict';
@@ -9852,21 +9827,9 @@ function enter(){
  document.body.classList.add('ts05-review-active');
  const b=document.getElementById('ts05-nav-btn');if(b)b.setAttribute('aria-current','page');
  const frame=document.getElementById('ts05-review-frame');
- if(frame&&!frame.srcdoc){
-  var section=document.getElementById('ts05-review-section');
-  if(section&&!section.querySelector('.ts05-status')){var status=document.createElement('p');status.className='ts05-status';status.textContent='05 資料查詢載入中…';section.insertBefore(status,frame);}
-  if(!frame.dataset.loading05){
-   var oldError=section&&section.querySelector('.ts05-error');if(oldError)oldError.remove();
-   frame.dataset.loading05='1';
-   window.__ts05Load().then(function(html){
-    if(frame.isConnected&&!frame.srcdoc){frame.addEventListener('load',function(){var status=document.querySelector('#ts05-review-section .ts05-status');if(status)status.remove();},{once:true});frame.srcdoc=html;}
-   }).catch(function(err){
-    console.error('05 load failed',err);var status=document.querySelector('#ts05-review-section .ts05-status');if(status)status.remove();
-    frame.removeAttribute('data-loading05');
-    var section=document.getElementById('ts05-review-section');
-    if(section){var msg=section.querySelector('.ts05-error');if(!msg){msg=document.createElement('p');msg.className='ts05-error';section.appendChild(msg);}msg.textContent='05 資料載入失敗，請重新點選 05 重試。';}
-   });
-  }
+ if(frame&&!frame.dataset.standalone05){
+  frame.dataset.standalone05='1';
+  frame.src='v24-05.html?view=mobile&v=20261203c';
  }
  window.scrollTo(0,0);
 }
