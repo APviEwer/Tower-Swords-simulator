@@ -8933,7 +8933,7 @@ window.addEventListener('click',function(e){
  e.preventDefault();e.stopImmediatePropagation();enter();
 },true);
 window.addEventListener('click',function(e){
- const b=e.target&&e.target.closest&&e.target.closest('.app>header.top nav.steps>.step');
+ const b=e.target&&e.target.closest&&e.target.closest('nav.steps>.step');
  if(b)leave();
 },true);
 window.addEventListener('message',function(e){
@@ -9004,7 +9004,7 @@ html body .app>main #ts05-review-section>.hero.ts05-official-hero>h2::after{cont
 'use strict';
 /* The older mobile runtime intercepts click before the R89 listener; pointerdown fires first. */
 function is05(el){return el&&el.closest&&el.closest('#ts05-nav-btn')}
-function isOldTab(el){return el&&el.closest&&el.closest('.app>header.top nav.steps>.step')}
+function isOldTab(el){return el&&el.closest&&el.closest('nav.steps>.step')}
 function show05(){
  var pane=document.getElementById('ts05-review-section'),btn=document.getElementById('ts05-nav-btn');if(!pane||!btn)return;
  pane.hidden=false;document.body.classList.add('ts05-review-active');btn.setAttribute('aria-current','page');
