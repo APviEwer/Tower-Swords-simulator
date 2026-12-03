@@ -1,0 +1,26 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>05 | Tower &amp; Swords</title><style>body{background:#0a1019;color:#eef4fa;font:16px system-ui;margin:20px}button{font:inherit;padding:8px}</style></head><body><p id="status" role="status">資料載入中… / Loading data…</p><button id="retry" hidden>重新載入 / Retry</button><script>
+(function(){
+const mode=new URLSearchParams(location.search).get('view')==='mobile'?'mobile':'desktop';
+const status=document.getElementById('status'),retry=document.getElementById('retry');
+retry.onclick=()=>location.reload();
+(async()=>{
+try{
+const files=Array.from({length:16},(_,i)=>'assets/v24_'+mode+'_05_'+String(i).padStart(2,'0')+'.js');
+let done=0;
+const parts=await Promise.all(files.map(async(path)=>{
+const response=await fetch(new URL(path,location.href),{cache:'default'});
+if(!response.ok)throw Error(path+' HTTP '+response.status);
+const raw=await response.text(),a=raw.indexOf('.push('),b=raw.lastIndexOf(');');
+if(a<0||b<a)throw Error('Invalid chunk: '+path);
+const part=JSON.parse(raw.slice(a+6,b));
+if(typeof part!=='string')throw Error('Invalid data: '+path);
+status.textContent='資料載入中… / Loading data… '+(++done)+'/16';
+return part;
+}));
+const html=JSON.parse(parts.join(''));
+if(typeof html!=='string'||!html.includes('</html>'))throw Error('Invalid document');
+document.open();document.write(html);document.close();
+}catch(e){status.textContent='資料載入失敗 / Loading failed: '+e.message;retry.hidden=false;}
+})();
+})();
+</script></body></html>
