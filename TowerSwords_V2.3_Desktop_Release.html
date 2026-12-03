@@ -2739,7 +2739,7 @@ body.ts05-review-active #ts05-review-section{display:block!important}
 </div>
 <div hidden="" id="reportMeta"></div>
 </section>
-<section id="ts05-review-section" class="ts05-review-section" aria-label="05 資料查詢" hidden><div class="hero ts05-official-hero"><h2>05｜資料查詢</h2></div><iframe id="ts05-review-frame" title="05 資料查詢" loading="lazy" scrolling="no"></iframe></section>
+<section id="ts05-review-section" class="ts05-review-section" aria-label="05 資料查詢" hidden><div class="hero ts05-official-hero"><h2>05｜資料查詢</h2></div><iframe id="ts05-review-frame" title="05 資料查詢" loading="eager" scrolling="no"></iframe></section>
 </main>
 <div aria-live="polite" class="beta-live no-print" id="betaLive">
 <div class="beta-live-head"><div class="beta-live-label">即時傷害</div><div class="beta-live-mode" id="betaLiveMode">手動實裝</div></div>
@@ -8870,9 +8870,8 @@ window.__ts05Load=function(){
   /* Fetch the independent data chunks concurrently, but join by manifest order.
      Avoid the script execution race and 16 sequential network round trips. */
   var parts=await Promise.all(files.map(async function(path){
-   var response=await fetch(path,{cache:'force-cache'});
-   if(!response.ok)throw new Error('05 chunk unavailable: '+path+' ('+response.status+')');
-   var raw=await response.text();
+   var controller=new AbortController();var timer=setTimeout(function(){controller.abort()},20000);var response,raw;try{response=await fetch(path+'?v=20261202b',{cache:'default',signal:controller.signal});if(!response.ok)throw new Error('05 chunk unavailable: '+path+' ('+response.status+')');raw=await response.text();}finally{clearTimeout(timer)}
+
    var first=raw.indexOf('.push('), last=raw.lastIndexOf(');');
    if(first<0||last<first)throw new Error('05 chunk malformed: '+path);
    var part=JSON.parse(raw.slice(first+6,last));
@@ -8890,7 +8889,7 @@ window.__ts05Load=function(){
 <script id="ts05-prepublish-integration-script">
 (function(){
 'use strict';
-function nav(){return document.querySelector('.app>header.top nav.steps')}
+function nav(){return document.querySelector('body>nav.steps')||document.querySelector('.app>header.top nav.steps')}
 function ensure(){
  const n=nav(),pane=document.getElementById('ts05-review-section');if(!n||!pane)return false;
  if(!document.getElementById('ts05-nav-btn')){
@@ -8913,9 +8912,10 @@ function enter(){
   var section=document.getElementById('ts05-review-section');
   if(section&&!section.querySelector('.ts05-status')){var status=document.createElement('p');status.className='ts05-status';status.textContent='05 資料查詢載入中…';section.insertBefore(status,frame);}
   if(!frame.dataset.loading05){
+   var oldError=section&&section.querySelector('.ts05-error');if(oldError)oldError.remove();
    frame.dataset.loading05='1';
    window.__ts05Load().then(function(html){
-    if(frame.isConnected&&!frame.srcdoc)frame.srcdoc=html;var status=document.querySelector('#ts05-review-section .ts05-status');if(status)status.remove();
+    if(frame.isConnected&&!frame.srcdoc){frame.addEventListener('load',function(){var status=document.querySelector('#ts05-review-section .ts05-status');if(status)status.remove();},{once:true});frame.srcdoc=html;}
    }).catch(function(err){
     console.error('05 load failed',err);var status=document.querySelector('#ts05-review-section .ts05-status');if(status)status.remove();
     frame.removeAttribute('data-loading05');
@@ -8926,13 +8926,14 @@ function enter(){
  }
  window.scrollTo(0,0);
 }
+window.__ts05Enter=enter;
 // Intercept 05 at the earliest phase, before 4-page legacy navigation handlers.
 window.addEventListener('click',function(e){
  const b=e.target&&e.target.closest&&e.target.closest('#ts05-nav-btn');if(!b)return;
  e.preventDefault();e.stopImmediatePropagation();enter();
 },true);
 window.addEventListener('click',function(e){
- const b=e.target&&e.target.closest&&e.target.closest('.app>header.top nav.steps>.step');
+ const b=e.target&&e.target.closest&&e.target.closest('nav.steps>.step');
  if(b)leave();
 },true);
 window.addEventListener('message',function(e){
@@ -9003,11 +9004,11 @@ html body .app>main #ts05-review-section>.hero.ts05-official-hero>h2::after{cont
 'use strict';
 /* The older mobile runtime intercepts click before the R89 listener; pointerdown fires first. */
 function is05(el){return el&&el.closest&&el.closest('#ts05-nav-btn')}
-function isOldTab(el){return el&&el.closest&&el.closest('.app>header.top nav.steps>.step')}
+function isOldTab(el){return el&&el.closest&&el.closest('nav.steps>.step')}
 function show05(){
  var pane=document.getElementById('ts05-review-section'),btn=document.getElementById('ts05-nav-btn');if(!pane||!btn)return;
  pane.hidden=false;document.body.classList.add('ts05-review-active');btn.setAttribute('aria-current','page');
- /* Content must only be assigned by the validated asynchronous loader. */
+ if(typeof window.__ts05Enter==='function')window.__ts05Enter();
 }
 function hide05(){
  var pane=document.getElementById('ts05-review-section'),btn=document.getElementById('ts05-nav-btn');
