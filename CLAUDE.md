@@ -43,9 +43,9 @@ python3 tools/qa_crawl.py http://localhost:8801 <標籤>
 
 ## 清理紀錄
 
-- 2026-12-03 清理前的完整版本保留在 tag **`backup-before-cleanup-20261203`**。
+- 2026-12-03 清理前的完整版本保留在分支 **`backup-before-cleanup-20261203`**（commit `2a7ba0e`）。這個環境的 git proxy 不允許推送 tag，所以備份點一律用 `backup-...` 分支保存。
 - 這次移除了沒有任何地方引用的檔案：`assets/official-icons/`、`staging/` 舊版資料、Recovery 舊版單檔（改成轉址頁）、`assets/v2/img_02_6e016d03e403.png`、`assets/mobile/welcome_v2_mobile.webp`，以及過期的 README、RELEASE_QA、RELEASE_SHA256、Discord 公告範本。
-- 如果要整個還原：`git revert` 清理的那個 commit；如果只要拿回單一檔案：`git checkout backup-before-cleanup-20261203 -- <路徑>`。
+- 如果要整個還原：`git revert` 清理的那個 commit；如果只要拿回單一檔案：`git checkout origin/backup-before-cleanup-20261203 -- <路徑>`。
 
 ## 修正紀錄
 
