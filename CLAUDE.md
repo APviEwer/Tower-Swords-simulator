@@ -43,9 +43,19 @@ python3 tools/qa_crawl.py http://localhost:8801 <標籤>
 
 ## 清理紀錄
 
-- 2026-12-03 清理前的完整版本保留在分支 **`backup-before-cleanup-20261203`**（commit `2a7ba0e`）。這個環境的 git proxy 不允許推送 tag，所以備份點一律用 `backup-...` 分支保存。
+- 2026-12-03 清理前的完整版本是 commit **`2a7ba0e`**（在 main 歷史裡，一直都找得到）。
 - 這次移除了沒有任何地方引用的檔案：`assets/official-icons/`、`staging/` 舊版資料、Recovery 舊版單檔（改成轉址頁）、`assets/v2/img_02_6e016d03e403.png`、`assets/mobile/welcome_v2_mobile.webp`，以及過期的 README、RELEASE_QA、RELEASE_SHA256、Discord 公告範本。
-- 如果要整個還原：`git revert` 清理的那個 commit；如果只要拿回單一檔案：`git checkout origin/backup-before-cleanup-20261203 -- <路徑>`。
+- 如果要整個還原：`git revert` 清理的那個 commit；如果只要拿回單一檔案：`git checkout 2a7ba0e -- <路徑>`。
+
+## 分支政策
+
+- repo 只保留 `main`。工作分支在本機使用，發佈後不要留在 GitHub 上。
+- 2026-12-03 已把 ChatGPT 時期的 54 個舊分支完整打包成 `Tower-Swords-branches-backup-20261203.bundle`（使用者自行保存），之後從 GitHub 刪除。其中只有三個分支含有 main 沒有的獨立內容，都沒有上線：
+  - `security/v2.3-protection`：程式碼保護（混淆）建置流程
+  - `test/optimizer-upper-envelope-20261126`：自動最佳化的數學回歸測試
+  - `test/r60-one-click-authorized-save-20261127`：GitHub 授權一鍵儲存後端（沒有部署，05 頁的 `R60_SERVICE_BASE=''`）
+- 要從備份找回：`git clone --mirror <bundle檔> restore`，或 `git fetch <bundle檔> 'refs/remotes/origin/<分支>:refs/heads/<分支>'`。
+- Claude 環境的 git proxy 不允許推送 tag，也不允許刪除遠端分支，這兩件事要請使用者自己做。
 
 ## 修正紀錄
 
