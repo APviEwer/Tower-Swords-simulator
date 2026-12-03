@@ -5,7 +5,7 @@ const status=document.getElementById('status'),retry=document.getElementById('re
 retry.onclick=()=>location.reload();
 (async()=>{
 try{
-const files=Array.from({length:16},(_,i)=>'assets/v24_'+mode+'_05_'+String(i).padStart(2,'0')+'.js');
+const ver=new URLSearchParams(location.search).get('v')||'';const files=Array.from({length:16},(_,i)=>'assets/v24_'+mode+'_05_'+String(i).padStart(2,'0')+'.js'+(ver?'?v='+encodeURIComponent(ver):''));
 let done=0;
 const parts=await Promise.all(files.map(async(path)=>{
 const response=await fetch(new URL(path,location.href),{cache:'default'});

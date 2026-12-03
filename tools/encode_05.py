@@ -12,9 +12,12 @@ for i in range(16):
     old.append(len(json.loads(raw[raw.index('.push(')+6:raw.rindex(');')])))
 # reuse the original boundaries for chunks 00-14; chunk 15 takes whatever is left
 cuts = [sum(old[:i]) for i in range(16)]
-if len(inner) <= cuts[15]:
-    raise SystemExit('05 page shrank below the original chunk 15 boundary; adjust the cutting rule')
-parts = [inner[cuts[i]:cuts[i+1]] for i in range(15)] + [inner[cuts[15]:]]
+if len(inner) > cuts[15]:
+    parts = [inner[cuts[i]:cuts[i+1]] for i in range(15)] + [inner[cuts[15]:]]
+else:
+    # page got much smaller: split evenly into 16 chunks instead
+    size = -(-len(inner) // 16)
+    parts = [inner[i*size:(i+1)*size] for i in range(16)]
 for i, part in enumerate(parts):
     with open(f'{root}/assets/v24_{mode}_05_{i:02d}.js', 'w', encoding='utf-8', newline='') as f:
         f.write(PREFIX + json.dumps(part).replace('</', '<\\/') + ');')

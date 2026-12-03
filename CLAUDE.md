@@ -22,7 +22,8 @@
 | `TowerSwords_V2.3_Mobile_Release.html` | **手機版主程式**。兩版是分開的兩個檔案，改功能時通常兩邊都要改 |
 | `v24-05.html` | 「05 資料查詢」頁。由主程式用 iframe 載入：`v24-05.html?view=desktop|mobile&v=<版本>` |
 | `assets/v24_{desktop,mobile}_05_00..15.js` | 05 頁的內容，切成 16 塊。v24-05.html 會把它們接起來，`JSON.parse` 後用 `document.write` 寫出整頁 |
-| `assets/img/` `assets/v2/` `assets/mobile/` `assets/magic-tree/` | 圖示與圖片，由主程式和 05 頁引用 |
+| `assets/img/` `assets/v2/` `assets/mobile/` `assets/magic-tree/` | 圖示與圖片，由主程式和 05 頁引用。桌機魔法樹節點用 `assets/v2/*_160.webp`（顯示只有 49px） |
+| `assets/05/` | 05 頁「地牢與首領」的五張插圖（640px WebP，原本以 base64 內嵌在 05 頁裡） |
 | `data/titles.json` | 稱號資料，由主程式 fetch |
 | `data/r48-updates.json` `data/traits.json` | **05 頁直接從 raw.githubusercontent.com 的 main 分支讀取**，不能改名或移動 |
 | `scripts/sync_r48_updates.py` + `.github/workflows/sync-r48-updates.yml` | 每 6 小時同步 Discord／App Store 更新紀錄到 `data/r48-updates.json`，使用 repo secret `DISCORD_BOT_TOKEN` |
@@ -31,7 +32,9 @@
 | `tools/qa_crawl.py` | 回歸測試腳本（見下方） |
 | `tools/decode_05.py`、`tools/encode_05.py` | 05 頁的 16 塊與完整 HTML 互轉 |
 
-修改 05 頁內容時：先用 `tools/decode_05.py` 把 16 塊解碼成完整 HTML，修改後用 `tools/encode_05.py` 重新切塊（沿用原本的切點；未修改時重新切塊會與原檔完全一致），桌機和手機兩份都要處理，並更新主程式裡 iframe 網址的 `v=` 參數，避免使用者讀到快取的舊版。
+修改 05 頁內容時：先用 `tools/decode_05.py` 把 16 塊解碼成完整 HTML，修改後用 `tools/encode_05.py` 重新切塊（沿用原本的切點；未修改時重新切塊會與原檔完全一致），桌機和手機兩份都要處理，並更新主程式裡 iframe 網址的 `v=` 參數。`v24-05.html` 會把同一個 `v=` 加到 16 個分塊檔的網址上，所以只要改 `v=`，瀏覽器就不會混用新舊分塊。
+
+05 頁不要再把大圖用 base64 內嵌進去：放到 `assets/05/`，用相對路徑引用（相對於 `v24-05.html`）。
 
 ## 回歸測試
 
@@ -61,6 +64,9 @@ python3 tools/qa_crawl.py http://localhost:8801 <標籤>
 
 - 2026-12-03：05 頁腳本在已移除的「特性搜尋」元素上綁定事件而拋出錯誤，導致後面約 19KB 的舊程式沒有執行（舊版搜尋框、CSV 匯入匯出、版本選單）。這些控制項在目前介面都是隱藏的，被新版介面取代。修正方式：元素不存在時就跳過綁定。修正後頁面畫面與修正前逐像素相同，錯誤消失。iframe 版本參數改為 `v=20261203d`。
 - 2026-12-03：移除主程式中兩個 `</script>` 後面多出的字面 `\n` 文字（手機版底部會顯示 `\n \n`）。
+
+- 2026-12-03 效能 A1：05 頁五張插圖（約 8MB base64）改成 `assets/05/*.webp`（640px，原圖 1254–1448px 但只顯示 69–268px）。05 頁傳輸量（gzip）約 6.2MB → 0.28MB；插圖只在打開「地牢與首領」時才載入（共 385KB）。05 分塊檔網址加上 `?v=`。
+- 2026-12-03 效能 A2（只改桌機版）：`v2MobileProgressiveImg` 與魔法樹節點模板的 `loading="eager"` 改成 `lazy`；魔法樹 18 個 512px PNG 圖示改用 160px WebP。桌機首次開啟從 167 個請求／10.6MB 降到 10 個請求／3.2MB（未壓縮），各頁逐像素相同（魔法樹圖示為肉眼無法分辨的縮放差異）。
 
 ## 已知問題
 
