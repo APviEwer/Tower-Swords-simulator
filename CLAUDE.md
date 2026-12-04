@@ -80,7 +80,7 @@ python3 tools/qa_crawl.py http://localhost:8801 <標籤>
   - 公告欄：取消內部捲動，只顯示最新 3 則，按鈕原地展開全部（公告是模擬器本身的更新，不連到 05）。
   - 字級四層：卡片標題 17px、小節 14px 金色、欄位 12px 灰；移除卡片英文小字；每頁主卡金框（01 角色卡、03 手動傷害、03 自動結果），手動暴擊傷害放大。
   - 底部列：上一步在左；重置改為淡色文字放在「下一步」旁；下一步顯示目的地（`#next[data-claude-dest]::after`）。
-  - 01 新手四步驟條（可隱藏，存在 localStorage `claude-guide-hidden`）、01 輸入說明、02 人工製品操作提示。
+  - 01 輸入說明、02 人工製品操作提示。（01 新手四步驟條曾上線，2026-12-04 依使用者要求移除，桌機與手機都不顯示。）
   - 桌機左側選單顯示進度小字（`.step[data-claude-status]::after`）。
   - 手機：三個說明按鈕收進語言列的「⋯」（`header.top.claude-tools-open`）；01 去掉框中框。
   - 動到的舊排版程式只有三支：`r15-balance-sync`、`r16-layout-sync`（有 `html.claude-ux` 時不再把 01 卡片拉高對齊側欄）、`r17-final-geometry-correction`（手機頂部保留「⋯」欄與收合狀態）。

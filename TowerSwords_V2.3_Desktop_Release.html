@@ -9138,16 +9138,6 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 #reset:hover,#resetAllBuild:hover{text-decoration-color:currentColor!important}
 @media (min-width:621px){#next{min-width:190px!important}}
 @media (max-width:620px){#next{flex:1 1 auto!important;min-width:0!important}#prev{flex:0 0 auto!important}}
-/* ---- beginner guide strip on 01 ---- */
-.claude-guide{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr)) auto!important;gap:8px!important;align-items:stretch!important;margin:0 0 16px!important}
-.claude-guide button.claude-step{display:flex!important;gap:9px!important;align-items:center!important;text-align:left!important;padding:10px 12px!important;border:1px solid rgba(137,171,187,.2)!important;border-radius:11px!important;background:rgba(14,32,43,.65)!important;color:#dbe7ec!important;font-size:13px!important;font-weight:700!important;cursor:pointer!important;line-height:1.35!important}
-.claude-guide button.claude-step:hover{border-color:rgba(214,178,107,.5)!important}
-.claude-guide .n{flex:none!important;display:grid!important;place-items:center!important;width:24px!important;height:24px!important;border-radius:50%!important;border:1px solid rgba(214,178,107,.6)!important;color:#e9c77f!important;font-size:12px!important;font-weight:800!important}
-.claude-guide button.claude-step.is-current{border-color:rgba(214,178,107,.6)!important;background:rgba(214,178,107,.09)!important}
-.claude-guide .claude-guide-close{border:0!important;background:transparent!important;color:#8fa6b1!important;font-size:18px!important;cursor:pointer!important;padding:0 6px!important}
-.claude-guide[hidden],.claude-guide-show[hidden]{display:none!important}
-.claude-guide-show{display:inline-block!important;margin:0 0 12px!important;border:0!important;background:transparent!important;color:#8fa6b1!important;font-size:12px!important;cursor:pointer!important;text-decoration:underline!important;text-underline-offset:3px!important}
-@media (max-width:620px){.claude-guide{grid-template-columns:repeat(2,minmax(0,1fr)) auto!important}.claude-guide .claude-guide-close{grid-column:3!important;grid-row:1!important}.claude-guide button.claude-step{font-size:12px!important;padding:9px 10px!important}}
 /* ---- sidebar step status (desktop) ---- */
 @media (min-width:901px){
  .app>header.top .steps .step[data-claude-status]{flex-wrap:wrap!important;align-content:center!important;height:auto!important;min-height:49px!important;row-gap:1px!important}
@@ -9168,14 +9158,10 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 (()=>{"use strict";
 document.documentElement.classList.add("claude-ux");
 const T={
- "zh-Hant":{more:n=>`顯示全部 ${n} 則更新`,less:"收合公告",steps:["輸入角色與主武","設定系統養成","開始自動最佳化","查看分析報告"],close:"隱藏新手指引",show:"顯示新手指引",
-  p1:"依遊戲內角色頁與主武資訊輸入",p2:"點圖示調整等級，或按「一鍵全滿」",sep:"：",art:"人工製品",done:"已最佳化",todo:"尚未最佳化",moreTools:"更多"},
- en:{more:n=>`Show all ${n} updates`,less:"Show fewer",steps:["Enter character and weapon","Set up systems","Run auto optimization","Read the report"],close:"Hide guide",show:"Show beginner guide",
-  p1:"Use the values shown on your in-game character and weapon screens",p2:"Tap an icon to set its level, or use Max all",sep:": ",art:"Artifacts",done:"Optimized",todo:"Not optimized yet",moreTools:"More"},
- ko:{more:n=>`업데이트 ${n}개 모두 보기`,less:"접기",steps:["캐릭터·주무기 입력","시스템 육성 설정","자동 최적화 실행","분석 보고서 확인"],close:"가이드 숨기기",show:"초보자 가이드 보기",
-  p1:"게임 내 캐릭터 화면과 주무기 정보를 보고 입력하세요",p2:"아이콘을 눌러 레벨을 설정하거나 '모두 최대'를 누르세요",sep:": ",art:"아티팩트",done:"최적화 완료",todo:"최적화 전",moreTools:"더보기"},
- ja:{more:n=>`更新をすべて表示（${n}件）`,less:"折りたたむ",steps:["キャラと主武器を入力","システム育成を設定","自動最適化を実行","分析レポートを確認"],close:"ガイドを隠す",show:"初心者ガイドを表示",
-  p1:"ゲーム内のキャラクター画面と主武器の情報を入力してください",p2:"アイコンをタップしてレベルを設定、または「一括最大」",sep:"：",art:"アーティファクト",done:"最適化済み",todo:"未最適化",moreTools:"その他"}};
+ "zh-Hant":{more:n=>`顯示全部 ${n} 則更新`,less:"收合公告",p1:"依遊戲內角色頁與主武資訊輸入",p2:"點圖示調整等級，或按「一鍵全滿」",sep:"：",art:"人工製品",done:"已最佳化",todo:"尚未最佳化",moreTools:"更多"},
+ en:{more:n=>`Show all ${n} updates`,less:"Show fewer",p1:"Use the values shown on your in-game character and weapon screens",p2:"Tap an icon to set its level, or use Max all",sep:": ",art:"Artifacts",done:"Optimized",todo:"Not optimized yet",moreTools:"More"},
+ ko:{more:n=>`업데이트 ${n}개 모두 보기`,less:"접기",p1:"게임 내 캐릭터 화면과 주무기 정보를 보고 입력하세요",p2:"아이콘을 눌러 레벨을 설정하거나 '모두 최대'를 누르세요",sep:": ",art:"아티팩트",done:"최적화 완료",todo:"최적화 전",moreTools:"더보기"},
+ ja:{more:n=>`更新をすべて表示（${n}件）`,less:"折りたたむ",p1:"ゲーム内のキャラクター画面と主武器の情報を入力してください",p2:"アイコンをタップしてレベルを設定、または「一括最大」",sep:"：",art:"アーティファクト",done:"最適化済み",todo:"未最適化",moreTools:"その他"}};
 const lang=()=>{const b=document.querySelector(".lang-btn.active,.lang-btn[aria-pressed='true']");return(b&&T[b.dataset.lang])?b.dataset.lang:"zh-Hant"};
 const t=()=>T[lang()];
 const store={get(k){try{return localStorage.getItem(k)}catch(_){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(_){}}};
@@ -9188,16 +9174,6 @@ function news(){const board=document.querySelector(".r16-board");const list=boar
  if(n<=3){if(btn)btn.remove();return}
  if(!btn){btn=mk("button","claude-news-toggle");btn.type="button";btn.addEventListener("click",()=>{board.classList.toggle("claude-expanded");news()});list.after(btn)}
  btn.textContent=board.classList.contains("claude-expanded")?t().less+" ▴":t().more(n)+" ▾"}
-
-function guide(){const screen=document.querySelector(".app main>.screen:first-child");if(!screen)return;const hero=screen.querySelector(":scope>.hero");
- let g=screen.querySelector(".claude-guide"),show=screen.querySelector(".claude-guide-show");const hidden=store.get("claude-guide-hidden")==="1";
- if(!g){g=mk("div","claude-guide");t().steps.forEach((s,i)=>{const b=mk("button","claude-step");b.type="button";b.dataset.i=i;b.append(mk("span","n",String(i+1)),mk("span","l",s));b.addEventListener("click",()=>{if(i===2){navTo(2);setTimeout(()=>{const m=[...document.querySelectorAll("button")].find(x=>x.offsetParent&&x.id!=="p10-r43-run"&&/自動最佳化|Auto|자동 최적화|自動最適化/.test(x.textContent)&&x.closest(".screen.active"));if(m)m.click()},120)}else navTo(i)});g.append(b)});
-  const c=mk("button","claude-guide-close","×");c.type="button";c.addEventListener("click",()=>{store.set("claude-guide-hidden","1");guide()});g.append(c);
-  show=mk("button","claude-guide-show");show.type="button";show.addEventListener("click",()=>{store.set("claude-guide-hidden","0");guide()});
-  if(hero)hero.after(g,show);else screen.prepend(g,show)}
- g.hidden=hidden;show.hidden=!hidden;
- const tt=t();g.querySelectorAll(".claude-step").forEach((b,i)=>{b.querySelector(".l").textContent=tt.steps[i];b.classList.toggle("is-current",i===0)});
- g.querySelector(".claude-guide-close").setAttribute("aria-label",tt.close);g.querySelector(".claude-guide-close").title=tt.close;show.textContent=tt.show}
 
 function hints(){const tt=t();const head=document.querySelector(".v2-p1-character .v2-p1-head");
  if(head){let h=document.querySelector(".claude-p1-hint");if(!h){h=mk("span","claude-hint claude-p1-hint");head.append(h)}h.textContent=tt.p1}
@@ -9225,7 +9201,7 @@ function mobileTools(){const header=document.querySelector(".app>header.top"),ro
  more.title=more.ariaLabel=t().moreTools;
  if(mobile){row.style.setProperty("grid-template-columns","repeat(5,minmax(0,1fr))","important");tools.style.setProperty("display",header.classList.contains("claude-tools-open")?"grid":"none","important")}}
 
-let queued=false;function all(){queued=false;try{news();guide();hints();primary();nextLabel();status();mobileTools()}catch(e){console.warn("claude-ux",e)}}
+let queued=false;function all(){queued=false;try{news();hints();primary();nextLabel();status();mobileTools()}catch(e){console.warn("claude-ux",e)}}
 function schedule(){if(queued)return;queued=true;requestAnimationFrame(all)}
 function boot(){document.documentElement.classList.add("claude-ux");all();
  for(const ev of["input","change","click"])document.addEventListener(ev,()=>setTimeout(schedule,60),true);
