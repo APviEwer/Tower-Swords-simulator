@@ -75,10 +75,21 @@ python3 tools/qa_crawl.py http://localhost:8801 <標籤>
   - 新增最後一層 `<style id="claude-b-display">`（包在 `@layer claude-fixes` 裡）：移除 `.stat::after` 模糊光暈、隱藏「驗證傷害上限」（`[data-damage-certificate]`）、手機字體至少 11px（人工製品格與 03 裝備卡片因空間限制為 10–10.5px）。
   - 新增 `<script id="claude-b-display-js">`：手機按「開始自動化」後，結果出來時捲到結果摘要（只由這個按鈕觸發）。
 
+- 2026-12-04 介面層次與新手引導（桌機與手機，只改介面，不動計算；6 組條件比對 112 項數值完全相同）：
+  - 新增 `<style id="claude-ux">`（同一個 `@layer claude-fixes`）與 `<script id="claude-ux-js">`。
+  - 公告欄：取消內部捲動，只顯示最新 3 則，按鈕原地展開全部（公告是模擬器本身的更新，不連到 05）。
+  - 字級四層：卡片標題 17px、小節 14px 金色、欄位 12px 灰；移除卡片英文小字；每頁主卡金框（01 角色卡、03 手動傷害、03 自動結果），手動暴擊傷害放大。
+  - 底部列：上一步在左；重置改為淡色文字放在「下一步」旁；下一步顯示目的地（`#next[data-claude-dest]::after`）。
+  - 01 新手四步驟條（可隱藏，存在 localStorage `claude-guide-hidden`）、01 輸入說明、02 人工製品操作提示。
+  - 桌機左側選單顯示進度小字（`.step[data-claude-status]::after`）。
+  - 手機：三個說明按鈕收進語言列的「⋯」（`header.top.claude-tools-open`）；01 去掉框中框。
+  - 動到的舊排版程式只有三支：`r15-balance-sync`、`r16-layout-sync`（有 `html.claude-ux` 時不再把 01 卡片拉高對齊側欄）、`r17-final-geometry-correction`（手機頂部保留「⋯」欄與收合狀態）。
+  - 新文字自帶四語（zh-Hant/en/ko/ja），在 `tower-language-changed` 事件後重新套用。
+
 ## 樣式修改的做法
 
-舊版累積了大量「更長的選擇器＋!important」互相覆蓋。之後要覆蓋樣式時，請把規則加在 `claude-b-display` 那個 `@layer claude-fixes` 區塊裡：layer 內的 `!important` 會勝過所有未分層的 `!important`，不需要再寫更長的選擇器。
+舊版累積了大量「更長的選擇器＋!important」互相覆蓋。之後要覆蓋樣式時，請把規則加在 `@layer claude-fixes` 區塊裡（`claude-b-display` 或 `claude-ux`）：layer 內的 `!important` 會勝過所有未分層的 `!important`，不需要再寫更長的選擇器。注意：layer 內**沒有** `!important` 的規則反而會輸給舊規則，所以這裡每條宣告都要加 `!important`。行內樣式的 `!important`（例如手機頂部由 r17 寫入的）連 layer 也蓋不過，只能改寫那支程式。
 
 ## 已知問題
 
-- 目前沒有。
+- 切換到其他語言再切回繁中時，01 技能卡的小標籤（最終技能等級等）會留在前一個語言（原本就有，列入 C 類翻譯修正）。
