@@ -1,10 +1,38 @@
 {
   "schema": 48,
   "source": "Discord + App Store",
-  "syncedAt": "2026-12-23T13:39:23.134557+00:00",
+  "syncedAt": "2026-12-23T22:52:05.831230+00:00",
   "discordChannelId": "1340878365250424872",
   "appStoreId": "1660251779",
   "releases": [
+    {
+      "id": "appstore:2.61002",
+      "version": "2.61002",
+      "date": "2026-12-23",
+      "title": "App Store 版本更新",
+      "category": "官方更新",
+      "sections": [
+        {
+          "heading": "問題修正",
+          "items": [
+            "修正了在背包中使用覺醒精華或潛能解鎖寶珠時可能無法操作的問題。"
+          ]
+        },
+        {
+          "heading": "其他更新",
+          "items": [
+            "聖誕活動期間，每次擊敗聖誕老人必定掉落1個黃金雪花。",
+            "黃金雪花的遺物說明現在僅顯示掉落率和金幣加成。"
+          ]
+        }
+      ],
+      "details": "• 修正了在背包中使用覺醒精華或潛能解鎖寶珠時可能無法操作的問題。\n• 聖誕活動期間，每次擊敗聖誕老人必定掉落1個黃金雪花。\n• 黃金雪花的遺物說明現在僅顯示掉落率和金幣加成。",
+      "language": "zh-Hant",
+      "source": "App Store",
+      "sourceUrl": "https://apps.apple.com/tw/app/%E5%A1%94%E5%92%8C%E5%8A%8D/id1660251779?uo=4",
+      "storeCountry": "TW",
+      "verifiedSource": true
+    },
     {
       "id": "discord:1585236100849598557",
       "version": "2.61001",
