@@ -1,10 +1,58 @@
 {
   "schema": 48,
   "source": "Discord + App Store",
-  "syncedAt": "2026-12-23T05:53:48.579754+00:00",
+  "syncedAt": "2026-12-23T13:39:23.134557+00:00",
   "discordChannelId": "1340878365250424872",
   "appStoreId": "1660251779",
   "releases": [
+    {
+      "id": "discord:1585236100849598557",
+      "version": "2.61001",
+      "date": "2026-12-23",
+      "title": "Update Notice (EN)｜更新公告（繁體中文）",
+      "category": "官方更新",
+      "sections": [
+        {
+          "heading": "新增內容",
+          "items": [
+            "## What's New｜全新內容",
+            "使用已連結的帳號進行線上遊戲。使用 1 顆 Potential Unlock Orb（潛能解鎖寶珠），即可為裝備新增兩條 Rare（稀有）詞條。",
+            "達到 Unique（獨特）階級後，將新增 Boss Damage（首領傷害）與 Final Damage（最終傷害）詞條。"
+          ]
+        },
+        {
+          "heading": "數值調整",
+          "items": [
+            "達到 Legendary（傳說）階級後，則會為單一或所有魔法類型增加 +1 等級。",
+            "### Daily Limits｜每日獲取上限",
+            "每日上限於韓國時間（KST）上午 9 點重置。"
+          ]
+        },
+        {
+          "heading": "其他更新",
+          "items": [
+            "# Update Notice (EN)｜更新公告（繁體中文）",
+            "### Equipment Potential｜裝備潛能",
+            "消耗 10 個 Awakening Essence（覺醒精華），即可重新洗鍊兩條詞條。詞條階級可以提升，但絕不會下降。",
+            "稀有 → 史詩 → 獨特 → 傳說",
+            "裝備掉落時，只有 1% 的機率帶有潛能。",
+            "在這些具有潛能的裝備中：",
+            "1% 為 Epic（史詩），整體掉落機率為 0.01%。",
+            "99% 為 Rare（稀有）。",
+            "自動出售功能不會出售這些具有潛能的裝備。",
+            "各塔樓首領：每日最多獲得 400 個 Essence（精華）及 5 顆 Orb（寶珠）。",
+            "活動怪物（包含 Santa 聖誕老人）：每日最多獲得 200 個 Essence（精華）及 2 顆 Orb（寶珠）。",
+            "活動期間，每天最多可以取得相當於 60 次洗鍊所需的 Essence（精華）。"
+          ]
+        }
+      ],
+      "details": "# Update Notice (EN)｜更新公告（繁體中文）\n\n## What's New｜全新內容\n\n### Equipment Potential｜裝備潛能\n\n使用已連結的帳號進行線上遊戲。使用 1 顆 Potential Unlock Orb（潛能解鎖寶珠），即可為裝備新增兩條 Rare（稀有）詞條。\n\n消耗 10 個 Awakening Essence（覺醒精華），即可重新洗鍊兩條詞條。詞條階級可以提升，但絕不會下降。\n\n稀有 → 史詩 → 獨特 → 傳說\n\n達到 Unique（獨特）階級後，將新增 Boss Damage（首領傷害）與 Final Damage（最終傷害）詞條。\n達到 Legendary（傳說）階級後，則會為單一或所有魔法類型增加 +1 等級。\n\n裝備掉落時，只有 1% 的機率帶有潛能。\n在這些具有潛能的裝備中：\n- 1% 為 Epic（史詩），整體掉落機率為 0.01%。\n- 99% 為 Rare（稀有）。\n自動出售功能不會出售這些具有潛能的裝備。\n\n### Daily Limits｜每日獲取上限\n\n各塔樓首領：每日最多獲得 400 個 Essence（精華）及 5 顆 Orb（寶珠）。\n\n活動怪物（包含 Santa 聖誕老人）：每日最多獲得 200 個 Essence（精華）及 2 顆 Orb（寶珠）。\n\n每日上限於韓國時間（KST）上午 9 點重置。\n活動期間，每天最多可以取得相當於 60 次洗鍊所需的 Essence（精華）。",
+      "language": "zh-Hant",
+      "source": "Discord",
+      "sourceUrl": "https://discord.com/channels/1340878099771822193/1340878365250424872/1585236100849598557",
+      "discordMessageId": "1585236100849598557",
+      "verifiedSource": true
+    },
     {
       "id": "discord:1570352278572105739",
       "version": "2.60280",
