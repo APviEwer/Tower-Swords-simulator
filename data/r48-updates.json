@@ -1,10 +1,59 @@
 {
   "schema": 48,
   "source": "Discord + App Store",
-  "syncedAt": "2026-12-23T22:52:05.831230+00:00",
+  "syncedAt": "2026-12-24T05:57:55.588297+00:00",
   "discordChannelId": "1340878365250424872",
   "appStoreId": "1660251779",
   "releases": [
+    {
+      "id": "discord:1585516156112998421",
+      "version": "2.61002",
+      "date": "2026-12-24",
+      "title": "Update Notice (EN)｜更新公告（繁體中文）",
+      "category": "官方更新",
+      "sections": [
+        {
+          "heading": "新增內容",
+          "items": [
+            "## What’s New｜更新內容"
+          ]
+        },
+        {
+          "heading": "問題修正",
+          "items": [
+            "本次更新修正了使用裝備潛能材料時，遊戲可能發生卡住無回應的問題，並將 Santa（聖誕老人）的 Golden Snowflake（金色雪花）掉落率提高至 100%。",
+            "### Potential Screen Freeze Fixed｜修正裝備潛能介面卡住問題",
+            "已修正從背包使用 Awakening Essence（覺醒精華）或 Potential Unlock Orb（潛能解鎖寶珠）時，遊戲可能失去回應，且無法正常顯示裝備潛能介面的問題。",
+            "也感謝所有提供詳細問題回報及影片的玩家，這些資訊幫助我們找出問題並順利完成修正！"
+          ]
+        },
+        {
+          "heading": "系統優化",
+          "items": [
+            "### Christmas Event Improvements 🎁｜聖誕節活動優化 🎁"
+          ]
+        },
+        {
+          "heading": "其他更新",
+          "items": [
+            "# Update Notice (EN)｜更新公告（繁體中文）",
+            "如果你目前仍使用 1001 版本，請前往 Google Play 或 App Store 下載最新版本。",
+            "對於這次造成的不便，我們深感抱歉。",
+            "Golden Snowflake（金色雪花）掉落率由 50% 提高至 100%。",
+            "活動期間，現在每次擊敗 Santa（聖誕老人），都必定會掉落 1 個 Golden Snowflake（金色雪花）。",
+            "Golden Snowflake（金色雪花）神器的說明文字，現在僅顯示道具掉落率與金幣加成。",
+            "原有的加成效果及升級所需條件均維持不變。",
+            "聖誕節活動將於 2027 年 1 月 15 日晚上 11:59（韓國時間 KST）正式結束。"
+          ]
+        }
+      ],
+      "details": "# Update Notice (EN)｜更新公告（繁體中文）\n\n本次更新修正了使用裝備潛能材料時，遊戲可能發生卡住無回應的問題，並將 Santa（聖誕老人）的 Golden Snowflake（金色雪花）掉落率提高至 100%。\n\n如果你目前仍使用 1001 版本，請前往 Google Play 或 App Store 下載最新版本。\n## What’s New｜更新內容\n### Potential Screen Freeze Fixed｜修正裝備潛能介面卡住問題\n已修正從背包使用 Awakening Essence（覺醒精華）或 Potential Unlock Orb（潛能解鎖寶珠）時，遊戲可能失去回應，且無法正常顯示裝備潛能介面的問題。\n\n對於這次造成的不便，我們深感抱歉。\n也感謝所有提供詳細問題回報及影片的玩家，這些資訊幫助我們找出問題並順利完成修正！\n\n### Christmas Event Improvements 🎁｜聖誕節活動優化 🎁\n\nGolden Snowflake（金色雪花）掉落率由 50% 提高至 100%。\n\n活動期間，現在每次擊敗 Santa（聖誕老人），都必定會掉落 1 個 Golden Snowflake（金色雪花）。\n\nGolden Snowflake（金色雪花）神器的說明文字，現在僅顯示道具掉落率與金幣加成。\n原有的加成效果及升級所需條件均維持不變。\n\n聖誕節活動將於 2027 年 1 月 15 日晚上 11:59（韓國時間 KST）正式結束。",
+      "language": "zh-Hant",
+      "source": "Discord",
+      "sourceUrl": "https://discord.com/channels/1340878099771822193/1340878365250424872/1585516156112998421",
+      "discordMessageId": "1585516156112998421",
+      "verifiedSource": true
+    },
     {
       "id": "appstore:2.61002",
       "version": "2.61002",
