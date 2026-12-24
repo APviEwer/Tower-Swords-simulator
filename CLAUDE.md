@@ -86,6 +86,8 @@ python3 tools/qa_crawl.py http://localhost:8801 <標籤>
   - 動到的舊排版程式只有三支：`r15-balance-sync`、`r16-layout-sync`（有 `html.claude-ux` 時不再把 01 卡片拉高對齊側欄）、`r17-final-geometry-correction`（手機頂部保留「⋯」欄與收合狀態）。
   - 新文字自帶四語（zh-Hant/en/ko/ja），在 `tower-language-changed` 事件後重新套用。
 
+- 2026-12-24 05 頁新增「裝備潛能」（桌機與手機）：「遊戲世界」第五個分類（`data-r62-tab="potential"`，分類列改 5 欄）。內容由 `<script id="claude-potential-05-js">` 依 `<html lang>` 產生四語版本，樣式在 `<style id="claude-potential-05">`（表格要設 `min-width:0`，否則會吃到全域 `table{min-width:450px}`）。材料圖示 `assets/05/potential_*.webp`。數值來自遊戲 2.61001 安裝檔的潛能平衡設定。產生方式：`/home/claude/patches/potential_05.py`。iframe 版本參數 `v=20261224a`。
+
 ## 樣式修改的做法
 
 舊版累積了大量「更長的選擇器＋!important」互相覆蓋。之後要覆蓋樣式時，請把規則加在 `@layer claude-fixes` 區塊裡（`claude-b-display` 或 `claude-ux`）：layer 內的 `!important` 會勝過所有未分層的 `!important`，不需要再寫更長的選擇器。注意：layer 內**沒有** `!important` 的規則反而會輸給舊規則，所以這裡每條宣告都要加 `!important`。行內樣式的 `!important`（例如手機頂部由 r17 寫入的）連 layer 也蓋不過，只能改寫那支程式。
