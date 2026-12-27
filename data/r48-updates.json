@@ -1,10 +1,84 @@
 {
   "schema": 48,
   "source": "Discord + App Store",
-  "syncedAt": "2026-12-27T05:36:47.999391+00:00",
+  "syncedAt": "2026-12-27T13:05:59.507168+00:00",
   "discordChannelId": "1340878365250424872",
   "appStoreId": "1660251779",
   "releases": [
+    {
+      "id": "discord:1586718899011985582",
+      "version": "2.61003",
+      "date": "2026-12-27",
+      "title": "Update Notice (EN)｜更新公告（繁體中文）",
+      "category": "官方更新",
+      "sections": [
+        {
+          "heading": "新增內容",
+          "items": [
+            "## What’s New｜更新內容",
+            "現在 Cash Shop（商城）→ Consumables（消耗品）→ Potential（潛能）中，新增了四種覺醒精華組合包。"
+          ]
+        },
+        {
+          "heading": "系統優化",
+          "items": [
+            "本次更新優化了裝備潛能詞條的選擇機制，也讓玩家即使在背包已滿的情況下，也能更方便地管理裝備潛能。"
+          ]
+        },
+        {
+          "heading": "其他更新",
+          "items": [
+            "# Update Notice (EN)｜更新公告（繁體中文）",
+            "如果你目前仍使用 1002 版本，請前往 Google Play 或 App Store 更新至最新版本。",
+            "### Confirm Your Choice After a Reroll｜重新洗鍊後可確認詞條選擇",
+            "使用 Advanced Awakening Essence（進階覺醒精華）後，可以比較目前的詞條與重新洗鍊後的新詞條，選擇想要保留的組合，再點擊確認。",
+            "在正式確認之前，你可以隨時更改選擇。",
+            "無論選擇保留原本的詞條，還是套用新的詞條，都會保留已提升的階級，以及目前累積的下一階級升級進度。",
+            "### Awakening Essence Packs 💎｜覺醒精華組合包 💎",
+            "購買這些組合包需要先連結遊戲帳號。",
+            "Awakening Essence（覺醒精華）：重新洗鍊並取代目前裝備潛能的兩條詞條。",
+            "Advanced Awakening Essence（進階覺醒精華）：可以選擇保留目前的兩條詞條，或是套用重新洗鍊後的兩條新詞條。",
+            "每次重新洗鍊需要消耗 10 個覺醒精華。兩種類型的覺醒精華，其詞條階級提升機率完全相同。",
+            "100 個覺醒精華 → 可洗鍊 10 次",
+            "1,100 個覺醒精華 → 可洗鍊 110 次"
+          ]
+        }
+      ],
+      "details": "# Update Notice (EN)｜更新公告（繁體中文）\n\n本次更新優化了裝備潛能詞條的選擇機制，也讓玩家即使在背包已滿的情況下，也能更方便地管理裝備潛能。\n\n如果你目前仍使用 1002 版本，請前往 Google Play 或 App Store 更新至最新版本。\n\n## What’s New｜更新內容\n### Confirm Your Choice After a Reroll｜重新洗鍊後可確認詞條選擇\n\n使用 Advanced Awakening Essence（進階覺醒精華）後，可以比較目前的詞條與重新洗鍊後的新詞條，選擇想要保留的組合，再點擊確認。\n\n在正式確認之前，你可以隨時更改選擇。\n\n無論選擇保留原本的詞條，還是套用新的詞條，都會保留已提升的階級，以及目前累積的下一階級升級進度。\n\n### Awakening Essence Packs 💎｜覺醒精華組合包 💎\n現在 Cash Shop（商城）→ Consumables（消耗品）→ Potential（潛能）中，新增了四種覺醒精華組合包。\n購買這些組合包需要先連結遊戲帳號。\n\nAwakening Essence（覺醒精華）：重新洗鍊並取代目前裝備潛能的兩條詞條。\n\nAdvanced Awakening Essence（進階覺醒精華）：可以選擇保留目前的兩條詞條，或是套用重新洗鍊後的兩條新詞條。\n\n每次重新洗鍊需要消耗 10 個覺醒精華。兩種類型的覺醒精華，其詞條階級提升機率完全相同。\n- 100 個覺醒精華 → 可洗鍊 10 次\n- 1,100 個覺醒精華 → 可洗鍊 110 次",
+      "language": "zh-Hant",
+      "source": "Discord",
+      "sourceUrl": "https://discord.com/channels/1340878099771822193/1340878365250424872/1586718899011985582",
+      "discordMessageId": "1586718899011985582",
+      "verifiedSource": true
+    },
+    {
+      "id": "appstore:2.61003",
+      "version": "2.61003",
+      "date": "2026-12-27",
+      "title": "App Store 版本更新",
+      "category": "官方更新",
+      "sections": [
+        {
+          "heading": "新增內容",
+          "items": [
+            "商城新增覺醒精華與高級覺醒精華禮包。每包100個或1,100個，分別可重設潛能10次或110次。"
+          ]
+        },
+        {
+          "heading": "其他更新",
+          "items": [
+            "使用高級覺醒精華後，可以比較原屬性與新屬性，選取想要的屬性後再點擊確認。",
+            "即使背包已滿，也能從商城開啟潛能畫面。"
+          ]
+        }
+      ],
+      "details": "• 商城新增覺醒精華與高級覺醒精華禮包。每包100個或1,100個，分別可重設潛能10次或110次。\n• 使用高級覺醒精華後，可以比較原屬性與新屬性，選取想要的屬性後再點擊確認。\n• 即使背包已滿，也能從商城開啟潛能畫面。",
+      "language": "zh-Hant",
+      "source": "App Store",
+      "sourceUrl": "https://apps.apple.com/tw/app/%E5%A1%94%E5%92%8C%E5%8A%8D/id1660251779?uo=4",
+      "storeCountry": "TW",
+      "verifiedSource": true
+    },
     {
       "id": "discord:1585516156112998421",
       "version": "2.61002",
