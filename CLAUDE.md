@@ -92,6 +92,8 @@ python3 tools/qa_crawl.py http://localhost:8801 <標籤>
 
 - 2026-12-26 04 頁配裝差異標示修正（桌機與手機）：原本 `r64-final-ux-script` 用畫面文字比對（手動「8」對自動「8 Lv」、「11」對「11%」），幾乎每格都被標金色，且只標自動欄。新增 `<style id="claude-report-diff-css">`（layer 內把 `.r64-improved-option` 的樣式清掉）與 `<script id="claude-report-diff">`：用 `betaManualEq()` 與 `__r33LastAutoResult.eq` 的實際資料（種類＋數值）做**整體**比較（使用者要求）：每種詞條的全身合計相同就不標；合計不同的詞條，依「同部位同格→同部位→跨部位」一對一配對，配不到的格子才標，標的數量＝最少需要重洗的格數。特性與「未指定」不比較；兩欄都標，樣式為金色底＋左側色條，並在自動欄加四語說明。
 
+- 2026-12-27 03 自動結果新增「吸血鬼傷害」（桌機與手機）：`<style id="claude-vampire-css">`（layer 內）與 `<script id="claude-vampire-js">`（原始碼 `tools/vampire_source.js`），接在 r69 超額暴擊區塊後面。只有自動條件有設吸血鬼、且自動結果確實放了吸血鬼才顯示，以層數堆滿計算：每層 +0.5%，每條上限 100 層，最多算 3 條（×1.5／×2.0／×2.5，是相加不是相乘；使用者 12/27 實測 0／100／200 層＝×1／×1.5／×2.0 證實）。同時有超額暴擊（且最終暴擊 >100%）時，再顯示「超額暴擊＋吸血鬼傷害」＝暴擊傷害×超額倍率×吸血鬼倍率（遊戲 `PlayerInfo::ApplyCritical`：先暴擊、再超額暴擊、最後乘吸血鬼，非暴擊也乘）。自動最佳化的主結果不變。
+
 ## 樣式修改的做法
 
 舊版累積了大量「更長的選擇器＋!important」互相覆蓋。之後要覆蓋樣式時，請把規則加在 `@layer claude-fixes` 區塊裡（`claude-b-display` 或 `claude-ux`）：layer 內的 `!important` 會勝過所有未分層的 `!important`，不需要再寫更長的選擇器。注意：layer 內**沒有** `!important` 的規則反而會輸給舊規則，所以這裡每條宣告都要加 `!important`。行內樣式的 `!important`（例如手機頂部由 r17 寫入的）連 layer 也蓋不過，只能改寫那支程式。

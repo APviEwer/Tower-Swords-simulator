@@ -9209,6 +9209,74 @@ html body .app>header.top>.brand>.r14-brand-subtitle{white-space:normal!importan
 #autoPane .result #r68-overcritical-summary .r68-details strong{color:#d9caac}
 </style>
 <script id="r69-overcritical-inline-script">(function(){"use strict";const I18N={"zh-Hant":["超額暴擊傷害","超額暴擊","件","倍率","額外暴擊機率"],en:["Overcritical Damage","Overcritical","pieces","Multiplier","Extra critical chance"],ko:["초과 치명타 피해","초과 치명타","개","배율","추가 치명타 확률"],ja:["超過クリティカルダメージ","超過クリティカル","件","倍率","追加クリティカル率"]};const LANG=()=>{const v=document.querySelector(".lang-btn.active")?.dataset.lang||"zh-Hant";return v==="tw"||v==="zh"||v==="zh-TW"?"zh-Hant":v==="kr"?"ko":v==="jp"?"ja":v};function install(){const pane=document.getElementById("autoPane");const result=pane?.querySelector(".result"),dmg=document.getElementById("autoDamage");if(!pane||!result||!dmg)return false;let block=document.getElementById("r68-overcritical-summary");if(!block){block=document.createElement("div");block.id="r68-overcritical-summary";block.hidden=true;block.innerHTML='<div class="r68-title"></div><strong class="r68-value"></strong><div class="r68-details"></div>';result.appendChild(block)}const title=block.querySelector(".r68-title"),value=block.querySelector(".r68-value"),details=block.querySelector(".r68-details");function update(){const record=window.__r66AutoResultValid===false?null:window.__r33LastAutoResult;const chosen=Array.from(document.querySelectorAll("#autoTraitGrid select[data-r9-gear]")).filter(el=>el.value==="超額暴擊");const crit=Number(record?.rawCrit??record?.crit);if(!record||record.status!=="dynamic"||!record.eq||!Number.isFinite(Number(record.critDamage))||chosen.length===0||!Number.isFinite(crit)||crit<=100){block.hidden=true;return}const matches=chosen.every(sel=>{const gear=sel.dataset.r9Gear;const slots=(sel.dataset.r9Slots||"").split(",");return slots.some(slot=>Array.isArray(record.eq?.[gear]?.[slot])&&record.eq[gear][slot][0]==="超額暴擊")});if(!matches){block.hidden=true;return}const used=Math.min(3,chosen.length),multi=[1,1.75,2.5,3.5][used],damage=Number(record.critDamage)*multi;if(!Number.isFinite(damage)){block.hidden=true;return}const words=I18N[LANG()]||I18N["zh-Hant"];const chance=Math.max(0,Math.min(100,crit-100));const nextTitle=words[0],nextValue=typeof formatDamageR==="function"?formatDamageR(damage):damage.toLocaleString();const nextDetails=words[1]+" "+used+" "+words[2]+" · "+words[3]+" ×"+multi+" · "+words[4]+" "+Math.round(chance*100)/100+"%";if(title.textContent!==nextTitle)title.textContent=nextTitle;if(value.textContent!==nextValue)value.textContent=nextValue;if(details.textContent!==nextDetails)details.textContent=nextDetails;if(block.hidden)block.hidden=false}let queued=false;function requestUpdate(){if(queued)return;queued=true;queueMicrotask(()=>{queued=false;update()})}const observer=new MutationObserver(records=>{if(records.some(m=>!block.contains(m.target)&&m.target!==block))requestUpdate()});observer.observe(pane,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:["value","class","hidden"]});document.getElementById("autoTraitGrid")?.addEventListener("change",requestUpdate);document.querySelectorAll(".lang-btn").forEach(el=>el.addEventListener("click",()=>setTimeout(requestUpdate,0)));window.addEventListener("tower-language-changed",requestUpdate);window.__r68RefreshOvercriticalSummary=requestUpdate;requestUpdate();return true}function boot(){if(install())return;const obs=new MutationObserver(()=>{if(install())obs.disconnect()});obs.observe(document.documentElement,{childList:true,subtree:true})}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot);else boot()})();</script>
+<style id="claude-vampire-css">@layer claude-fixes{
+#autoPane .result #claude-vampire-summary{display:block!important;margin-top:15px!important;padding-top:14px!important;border-top:1px solid rgba(214,84,96,.35)!important;min-width:0!important}
+#autoPane .result #claude-vampire-summary[hidden],#autoPane .result #claude-vampire-summary .cv-both[hidden]{display:none!important}
+#autoPane .result #claude-vampire-summary .cv-title{font-size:12px!important;font-weight:750!important;color:#ee8f98!important}
+#autoPane .result #claude-vampire-summary .cv-value{display:block!important;margin:7px 0 4px!important;color:#ffbd75!important;font-size:clamp(22px,3vw,29px)!important;font-weight:850!important;line-height:1.15!important;overflow-wrap:anywhere!important;font-variant-numeric:tabular-nums!important}
+#autoPane .result #claude-vampire-summary .cv-details{color:#a9b9c2!important;font-size:11px!important;line-height:1.55!important}
+#autoPane .result #claude-vampire-summary .cv-both{display:block!important;margin-top:12px!important;padding-top:11px!important;border-top:1px dashed rgba(214,84,96,.28)!important}
+}</style>
+<script id="claude-vampire-js">(function(){"use strict";
+/* 03 自動結果：吸血鬼傷害（只在自動條件有設吸血鬼時顯示；以層數堆滿計算）。
+   遊戲：每層 +0.5%，每條吸血鬼上限 100 層，最多計 3 條；乘在暴擊／超額暴擊之後。 */
+const I18N={
+ "zh-Hant":{title:"吸血鬼傷害（層數全滿）",both:"超額暴擊＋吸血鬼傷害",name:"吸血鬼",pcs:"條",stacks:"層",mul:"倍率",over:"超額暴擊"},
+ en:{title:"Vampire Damage (full stacks)",both:"Overcritical + Vampire Damage",name:"Vampire",pcs:"pcs",stacks:"stacks",mul:"Multiplier",over:"Overcritical"},
+ ko:{title:"뱀파이어 피해 (중첩 최대)",both:"초과 치명타 + 뱀파이어 피해",name:"뱀파이어",pcs:"개",stacks:"중첩",mul:"배율",over:"초과 치명타"},
+ ja:{title:"ヴァンパイアダメージ（スタック最大）",both:"超過クリティカル＋ヴァンパイアダメージ",name:"ヴァンパイア",pcs:"件",stacks:"スタック",mul:"倍率",over:"超過クリティカル"}
+};
+const OVER=[1,1.75,2.5,3.5];
+const LANG=()=>{const v=document.querySelector(".lang-btn.active")?.dataset.lang||document.documentElement.lang||"zh-Hant";return v==="tw"||v==="zh"||v==="zh-TW"?"zh-Hant":v==="kr"?"ko":v==="jp"?"ja":(I18N[v]?v:"zh-Hant")};
+function chosenOf(record,name){
+  const sel=Array.from(document.querySelectorAll("#autoTraitGrid select[data-r9-gear]")).filter(el=>el.value===name);
+  const ok=sel.every(el=>{const gear=el.dataset.r9Gear;const slots=(el.dataset.r9Slots||"").split(",");return slots.some(slot=>Array.isArray(record.eq?.[gear]?.[slot])&&record.eq[gear][slot][0]===name)});
+  return ok?sel.length:-1;
+}
+function fmt(n){return typeof formatDamageR==="function"?formatDamageR(n):Math.round(n).toLocaleString()}
+function install(){
+  const pane=document.getElementById("autoPane");const result=pane?.querySelector(".result");
+  if(!pane||!result||!document.getElementById("autoDamage"))return false;
+  let block=document.getElementById("claude-vampire-summary");
+  if(!block){block=document.createElement("div");block.id="claude-vampire-summary";block.hidden=true;
+    block.innerHTML='<div class="cv-title"></div><strong class="cv-value"></strong><div class="cv-details"></div><div class="cv-both" hidden><div class="cv-title cv-both-title"></div><strong class="cv-value cv-both-value"></strong><div class="cv-details cv-both-details"></div></div>';}
+  function place(){const over=document.getElementById("r68-overcritical-summary");const anchor=over&&over.parentNode===result?over:null;
+    if(anchor){if(anchor.nextSibling!==block)anchor.after(block)}else if(block.parentNode!==result||result.lastElementChild!==block)result.appendChild(block)}
+  function set(el,t){if(el.textContent!==t)el.textContent=t}
+  function vis(el,v){if(el.hidden!==!v)el.hidden=!v}
+  function update(){
+    place();
+    const record=window.__r66AutoResultValid===false?null:window.__r33LastAutoResult;
+    const crit=Number(record?.critDamage);
+    if(!record||record.status!=="dynamic"||!record.eq||!Number.isFinite(crit)){vis(block,false);return}
+    const vc=chosenOf(record,"吸血鬼");
+    if(vc<=0){vis(block,false);return}
+    const n=Math.min(3,vc),mul=1+0.5*n,w=I18N[LANG()];
+    set(block.querySelector(".cv-title"),w.title);
+    set(block.querySelector(".cv-value"),fmt(crit*mul));
+    set(block.querySelector(".cv-details"),`${w.name} ${n} ${w.pcs} · ${n*100} ${w.stacks} · ${w.mul} ×${mul.toFixed(1)}`);
+    const both=block.querySelector(".cv-both");
+    const oc=chosenOf(record,"超額暴擊");const rawCrit=Number(record.rawCrit??record.crit);
+    if(oc>0&&Number.isFinite(rawCrit)&&rawCrit>100){
+      const om=OVER[Math.min(3,oc)];
+      set(block.querySelector(".cv-both-title"),w.both);
+      set(block.querySelector(".cv-both-value"),fmt(crit*om*mul));
+      set(block.querySelector(".cv-both-details"),`${w.over} ×${om} · ${w.name} ×${mul.toFixed(1)}`);
+      vis(both,true);
+    }else vis(both,false);
+    vis(block,true);
+  }
+  let queued=false;function req(){if(queued)return;queued=true;queueMicrotask(()=>{queued=false;update()})}
+  new MutationObserver(recs=>{if(recs.some(m=>!block.contains(m.target)&&m.target!==block))req()}).observe(pane,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:["value","class","hidden"]});
+  document.getElementById("autoTraitGrid")?.addEventListener("change",req);
+  document.querySelectorAll(".lang-btn").forEach(el=>el.addEventListener("click",()=>setTimeout(req,0)));
+  window.addEventListener("tower-language-changed",req);
+  window.__claudeRefreshVampireSummary=req;req();return true;
+}
+function boot(){if(install())return;const obs=new MutationObserver(()=>{if(install())obs.disconnect()});obs.observe(document.documentElement,{childList:true,subtree:true})}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot);else boot();
+})();
+</script>
 
 <!-- Ko-fi voluntary support: presentation only -->
 <style id="ts-kofi-support-style">
