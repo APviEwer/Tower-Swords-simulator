@@ -1,10 +1,80 @@
 {
   "schema": 48,
   "source": "Discord + App Store",
-  "syncedAt": "2026-12-28T06:14:39.736310+00:00",
+  "syncedAt": "2026-12-28T16:38:21.333205+00:00",
   "discordChannelId": "1340878365250424872",
   "appStoreId": "1660251779",
   "releases": [
+    {
+      "id": "discord:1587025377019297803",
+      "version": "2.61004",
+      "date": "2026-12-28",
+      "title": "Update Notice (EN)｜更新公告（繁體中文）",
+      "category": "官方更新",
+      "sections": [
+        {
+          "heading": "新增內容",
+          "items": [
+            "我們收到許多玩家的反映，在刷怪收集裝備時，由於自動出售功能會跳過具有潛能的裝備，導致背包很快就會塞滿。如同先前承諾，我們現在已經在商城批量出售功能，以及 Merchant Fairy Pet（商人妖精寵物）的自動出售功能中，新增了 Incl. Potential（包含潛能裝備）選項。這兩項設定預設都是關閉的，而且會分別獨立儲存設定。",
+            "## What's New｜更新內容"
+          ]
+        },
+        {
+          "heading": "其他更新",
+          "items": [
+            "# Update Notice (EN)｜更新公告（繁體中文）",
+            "請前往 Google Play 或 App Store 更新至最新版本。",
+            "### Bulk Sales by Rarity｜依裝備稀有度批量出售",
+            "在商城中，選擇你想出售的裝備稀有度，並勾選 Incl. Potential（包含潛能裝備）。",
+            "系統會選取所有符合條件的裝備，包括具有潛能的裝備。出售之前，請先確認所選取的裝備清單。",
+            "切換 Incl. Potential 選項時，原本選取的裝備清單會被清空。請重新選擇裝備，讓新的篩選條件生效。",
+            "### Merchant Fairy Pet Auto-Sell｜商人妖精寵物自動出售",
+            "前往 Cash Shop（商城）→ Pets（寵物）→ Merchant Fairy Pet（商人妖精寵物），開啟自動出售設定，勾選你想出售的裝備稀有度，以及 Incl. Potential（包含潛能裝備）。",
+            "裝備商人妖精寵物後，符合出售條件的潛能裝備，在你拾取的當下就會自動出售。已經存在背包中的裝備則不會受到影響，仍會保留在背包內。"
+          ]
+        }
+      ],
+      "details": "# Update Notice (EN)｜更新公告（繁體中文）\n\n我們收到許多玩家的反映，在刷怪收集裝備時，由於自動出售功能會跳過具有潛能的裝備，導致背包很快就會塞滿。如同先前承諾，我們現在已經在商城批量出售功能，以及 Merchant Fairy Pet（商人妖精寵物）的自動出售功能中，新增了 Incl. Potential（包含潛能裝備）選項。這兩項設定預設都是關閉的，而且會分別獨立儲存設定。\n\n請前往 Google Play 或 App Store 更新至最新版本。\n\n## What's New｜更新內容\n### Bulk Sales by Rarity｜依裝備稀有度批量出售\n在商城中，選擇你想出售的裝備稀有度，並勾選 Incl. Potential（包含潛能裝備）。\n\n系統會選取所有符合條件的裝備，包括具有潛能的裝備。出售之前，請先確認所選取的裝備清單。\n\n切換 Incl. Potential 選項時，原本選取的裝備清單會被清空。請重新選擇裝備，讓新的篩選條件生效。\n\n### Merchant Fairy Pet Auto-Sell｜商人妖精寵物自動出售\n前往 Cash Shop（商城）→ Pets（寵物）→ Merchant Fairy Pet（商人妖精寵物），開啟自動出售設定，勾選你想出售的裝備稀有度，以及 Incl. Potential（包含潛能裝備）。\n\n裝備商人妖精寵物後，符合出售條件的潛能裝備，在你拾取的當下就會自動出售。已經存在背包中的裝備則不會受到影響，仍會保留在背包內。",
+      "language": "zh-Hant",
+      "source": "Discord",
+      "sourceUrl": "https://discord.com/channels/1340878099771822193/1340878365250424872/1587025377019297803",
+      "discordMessageId": "1587025377019297803",
+      "verifiedSource": true
+    },
+    {
+      "id": "appstore:2.61004",
+      "version": "2.61004",
+      "date": "2026-12-28",
+      "title": "App Store 版本更新",
+      "category": "官方更新",
+      "sections": [
+        {
+          "heading": "新增內容",
+          "items": [
+            "商人妖精寵物的自動販售也新增了「含潛能」選項。兩項設定預設皆為關閉，並分別儲存。"
+          ]
+        },
+        {
+          "heading": "問題修正",
+          "items": [
+            "修正掃蕩券等不可販售的物品也能被賣出的問題。背包已滿時，仍可依現有物品可堆疊的剩餘數量買回。"
+          ]
+        },
+        {
+          "heading": "其他更新",
+          "items": [
+            "在商店選擇裝備品質並勾選「含潛能」後，全選時也會選取符合品質的潛能裝備。",
+            "現在可在商城查看背包消耗品欄中的掃蕩券數量。"
+          ]
+        }
+      ],
+      "details": "• 在商店選擇裝備品質並勾選「含潛能」後，全選時也會選取符合品質的潛能裝備。\n• 商人妖精寵物的自動販售也新增了「含潛能」選項。兩項設定預設皆為關閉，並分別儲存。\n• 現在可在商城查看背包消耗品欄中的掃蕩券數量。\n• 修正掃蕩券等不可販售的物品也能被賣出的問題。背包已滿時，仍可依現有物品可堆疊的剩餘數量買回。",
+      "language": "zh-Hant",
+      "source": "App Store",
+      "sourceUrl": "https://apps.apple.com/tw/app/%E5%A1%94%E5%92%8C%E5%8A%8D/id1660251779?uo=4",
+      "storeCountry": "TW",
+      "verifiedSource": true
+    },
     {
       "id": "discord:1586718899011985582",
       "version": "2.61003",
